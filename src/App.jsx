@@ -193,6 +193,7 @@ function App() {
     <MainPage 
       folders = {folders}
       selectedFolder = {selectedFolder}
+      onOpenWindow = {handleOpenWindow}
       onCreateFolder = {handleCreateFolder}
       onCreateNote = {handleCreateNote}
       onSelectFolder = {handleSelectFolder}

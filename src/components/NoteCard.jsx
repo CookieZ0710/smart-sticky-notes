@@ -2,9 +2,8 @@ import React from "react";
 import { FiEdit} from "react-icons/fi";
 import { LuAppWindow, LuPin, LuPinOff } from "react-icons/lu";
 import "./NoteCard.css";
-import { BiWindowOpen } from "react-icons/bi";
 
-export default function NoteCard({ id, title, content, color, pinned, onEdit, onPin, onUnpin }){
+export default function NoteCard({ id, title, content, color, pinned, windowOpen, onOpenWindow, onEdit, onPin, onUnpin }){
     return (
         <div className="note-card" style={{backgroundColor: color}}>  
             <h3>
@@ -28,16 +27,17 @@ export default function NoteCard({ id, title, content, color, pinned, onEdit, on
                     </button>
                     
                     {pinned ? (
-                        <button onClick={() => onUnpin(id)} title="Unpin">
-                            <LuPinOff />
-                        </button>
-
-                        {windowOpen (
-                            <button onClick={() => onOpenWindow(id)} title="Open Window">
-                                <LuAppWindow />
+                        <>
+                            <button onClick={() => onUnpin(id)} title="Unpin">
+                                <LuPinOff />
                             </button>
-                        )}
-
+                            
+                            {windowOpen ? (
+                                <button onClick={() => onOpenWindow(id)} title="Open Window">
+                                    <LuAppWindow />
+                                </button>
+                            ) : null}
+                        </>
                     ) : (
                         <button onClick={() => onPin(id)} title="Pin">
                             <LuPin />

@@ -4,7 +4,7 @@ import FolderCard from "../components/FolderCard";
 import "./MainPage.css";
 
 // Main Thing, include all import from App.jsx
-export default function MainPage({folders, selectedFolder, onCreateFolder, onCreateNote, onSelectFolder, notes, onPin, onUnpin}){
+export default function MainPage({folders, selectedFolder, onOpenWindow, onCreateFolder, onCreateNote, onSelectFolder, notes, onPin, onUnpin}){
 
     // for filter out pinned note windows
     const pinnedNotes = notes.filter(note => note.pinned);
@@ -31,7 +31,9 @@ export default function MainPage({folders, selectedFolder, onCreateFolder, onCre
                         content={note.content}
                         color={note.color}
                         pinned={note.pinned}
+                        windowOpen ={note.windowOpen}
                         onEdit={() => console.log("Edit:", note.id)}
+                        onOpenWindow = {onOpenWindow}
                         onPin={onPin}
                         onUnpin={onUnpin}
                     />
@@ -85,7 +87,9 @@ export default function MainPage({folders, selectedFolder, onCreateFolder, onCre
                                 content={note.content}
                                 color={note.color}
                                 pinned={note.pinned}
+                                windowOpen ={note.windowOpen}
                                 onEdit={() => console.log("Edit:", note.id)}
+                                onOpenWindow = {onOpenWindow}
                                 onPin={onPin}
                                 onUnpin={onUnpin}
                             />
