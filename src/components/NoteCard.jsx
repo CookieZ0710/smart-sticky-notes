@@ -31,8 +31,8 @@ export default function NoteCard({ id, title, content, color, pinned, windowOpen
                             <button onClick={() => onUnpin(id)} title="Unpin">
                                 <LuPinOff />
                             </button>
-                            
-                            {windowOpen ? (
+
+                            {!windowOpen ? (
                                 <button onClick={() => onOpenWindow(id)} title="Open Window">
                                     <LuAppWindow />
                                 </button>

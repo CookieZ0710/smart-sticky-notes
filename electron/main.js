@@ -26,8 +26,9 @@ function CreatePinnedWindow(note) {
 
     pinnedWindow.set(note.id, noteWindow);
 
-    noteWindow.on('close', () => {
+    noteWindow.on('closed', () => {
         MainWindow.webContents.send("note-window-closed", note.id)
+        console.log("closing window", note.id);
 
         pinnedWindow.delete(note.id);
     });

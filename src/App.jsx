@@ -142,13 +142,19 @@ function App() {
 
 
   function handleOpenWindow(noteId) {
+    
+    const NoteToOpen = notes.find(note => note.id === noteId);
+    if(!NoteToOpen) return;
+
+    const UpdatedNote = { ...NoteToOpen, windowOpen: true};
+
     setNotes(prev => 
       prev.map(n => (
-        n.id === noteId? {...n, windowOpen: true} : n
+        n.id === noteId? UpdatedNote : n
       ))
     );
 
-    
+    window.api.send("open-pin", UpdatedNote);
   }
 
 
